@@ -6,14 +6,16 @@ import { routing } from "@/i18n/routing";
 
 /**
  * Public address of the site, for absolute links in share cards and the
- * sitemap. Set NEXT_PUBLIC_SITE_URL in production; Vercel's own production
- * domain is the fallback there.
+ * sitemap. NEXT_PUBLIC_SITE_URL overrides it at build time; without it,
+ * production builds use Vercel's production domain, then the live domain.
  */
 export const siteUrl = new URL(
   process.env.NEXT_PUBLIC_SITE_URL ||
     (process.env.VERCEL_PROJECT_PRODUCTION_URL
       ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
-      : "http://localhost:3000"),
+      : process.env.NODE_ENV === "production"
+        ? "https://mountain.novaslash.com"
+        : "http://localhost:3000"),
 );
 
 /** Every language version of a page. `path` has no locale: "" or "/work". */
