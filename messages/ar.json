@@ -375,6 +375,7 @@
       "all": "الكل",
       "designs": "تصميمات",
       "logos": "شعارات",
+      "photography": "تصوير",
       "websites": "مواقع",
       "apps": "تطبيقات"
     },
@@ -1278,45 +1279,93 @@
           }
         }
       },
-      "nile-coffee": {
-        "title": "نايل روسترز",
-        "type": "هوية بصرية"
-      },
       "zayed-clinic": {
         "title": "عيادة زايد للأسنان",
         "type": "موقع إلكتروني"
-      },
-      "oud-house": {
-        "title": "بيت العود",
-        "type": "تصميم تغليف"
-      },
-      "fit-cairo": {
-        "title": "فِت كايرو",
-        "type": "تطبيق موبايل"
-      },
-      "sahel-resort": {
-        "title": "منتجع ساحل باي",
-        "type": "تصميم حملة"
-      },
-      "atlas-realty": {
-        "title": "أطلس العقارية",
-        "type": "شعار"
       },
       "kemet-fashion": {
         "title": "كيميت ستوديو",
         "type": "متجر إلكتروني"
       },
-      "bloom-bakery": {
-        "title": "بلوم بيكري",
-        "type": "تصميم سوشيال ميديا"
+      "arab-clinic-social": {
+        "title": "أراب كلينك",
+        "type": "تصميم سوشيال ميديا · مركز طبي"
       },
-      "nova-pay": {
-        "title": "نوفا باي",
-        "type": "تطبيق مالي"
+      "steak-burger": {
+        "title": "ستيك برجر",
+        "type": "تصميم سوشيال ميديا · مطعم"
       },
-      "pharaoh-tech": {
-        "title": "فرعون تك",
-        "type": "شعار وهوية"
+      "pedia-clinic": {
+        "title": "بيديا كلينك",
+        "type": "تصميم سوشيال ميديا · عيادة أطفال"
+      },
+      "akmegypt": {
+        "title": "AKMEGYPT",
+        "type": "تصميم سوشيال ميديا · مستلزمات سيارات ورحلات"
+      },
+      "prolab": {
+        "title": "معامل برو لاب",
+        "type": "تصميم سوشيال ميديا · معامل تحاليل"
+      },
+      "turkey-travel": {
+        "title": "تركي ترافيل",
+        "type": "تصميم سوشيال ميديا · شركة سفر"
+      },
+      "dr-ahmed-ayad": {
+        "title": "د. أحمد حمدي عياد",
+        "type": "تصميم سوشيال ميديا · عيادات أطفال"
+      },
+      "shawaya": {
+        "title": "شواية",
+        "type": "تصميم سوشيال ميديا · مطعم"
+      },
+      "logo-pedia-clinic": {
+        "title": "بيديا كلينك",
+        "type": "تصميم شعار"
+      },
+      "logo-vascular-care": {
+        "title": "فاسكولار كير كلينك",
+        "type": "تصميم شعار"
+      },
+      "logo-ala-elsare3": {
+        "title": "على السريع",
+        "type": "تصميم شعار"
+      },
+      "logo-mastering-studio": {
+        "title": "استوديو ماسترنج",
+        "type": "تصميم شعار"
+      },
+      "logo-shawaya": {
+        "title": "شواية",
+        "type": "تصميم شعار"
+      },
+      "logo-pizza-bebo": {
+        "title": "بيتزا بيبو",
+        "type": "تصميم شعار"
+      },
+      "logo-la-vera": {
+        "title": "بيتزا لافيرا",
+        "type": "تصميم شعار"
+      },
+      "logo-pharmacare": {
+        "title": "صيدليات فارماكير",
+        "type": "تصميم شعار"
+      },
+      "logo-prolab": {
+        "title": "معامل برو لاب",
+        "type": "تصميم شعار"
+      },
+      "pizza-bebo-photos": {
+        "title": "بيتزا بيبو",
+        "type": "تصوير منتجات · مطعم"
+      },
+      "elmenshawy-photos": {
+        "title": "أسماك المنشاوي",
+        "type": "تصوير منتجات · مطعم أسماك"
+      },
+      "almohandeseen-photos": {
+        "title": "حلاوة المهندسين",
+        "type": "تصوير منتجات · حلويات"
       }
     },
     "gallery": {

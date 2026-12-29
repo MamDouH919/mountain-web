@@ -1,4 +1,4 @@
-export const workCategories = ["designs", "logos", "websites", "apps"] as const;
+export const workCategories = ["designs", "logos", "photography", "websites", "apps"] as const;
 export type WorkCategory = (typeof workCategories)[number];
 
 export type Project = {
@@ -74,12 +74,11 @@ export const featureIcons = [
 ] as const;
 export type CaseStudyFeature = (typeof featureIcons)[number];
 
-/** `/work/<id>/1.webp` … `/work/<id>/<count>.webp` */
+/** `/work/<id>/1.jpg` … `/work/<id>/<count>.jpg` */
 const shots = (id: string, count: number) =>
-  Array.from({ length: count }, (_, i) => `/work/${id}/${i + 1}.webp`);
+  Array.from({ length: count }, (_, i) => `/work/${id}/${i + 1}.jpg`);
 
-// PLACEHOLDER projects and images. Replace the files in public/work/ with real
-// shots (any of jpg, png, webp or avif, any size) and list them in `images`.
+// Images live in public/work/ (jpg, png, webp or avif, any size).
 // Titles and types live in messages/*.json under Work.projects.
 export const projects: Project[] = [
   {
@@ -319,12 +318,25 @@ export const projects: Project[] = [
       stack: ["Next.js", "React", "NestJS", "PostgreSQL", "Prisma", "BullMQ", "Redis", "Cloudflare R2", "VdoCipher", "Gemini"],
     },
   },
-  { id: "nile-coffee", category: "logos", aspect: "tall", palette: ["#7c2d12", "#f59e0b"], featured: true, images: shots("nile-coffee", 4) },
-  { id: "oud-house", category: "designs", aspect: "square", palette: ["#3b0764", "#c084fc"], featured: true, images: shots("oud-house", 5) },
-  { id: "fit-cairo", category: "apps", aspect: "tall", palette: ["#14532d", "#a3e635"], featured: true, images: shots("fit-cairo", 3) },
-  { id: "sahel-resort", category: "designs", aspect: "wide", palette: ["#164e63", "#fde68a"], featured: true, images: shots("sahel-resort", 2) },
-  { id: "atlas-realty", category: "logos", aspect: "square", palette: ["#1c1917", "#d6d3d1"], images: shots("atlas-realty", 1) },
-  { id: "bloom-bakery", category: "designs", aspect: "square", palette: ["#831843", "#fbcfe8"], images: shots("bloom-bakery", 3) },
-  { id: "nova-pay", category: "apps", aspect: "wide", palette: ["#1e1b4b", "#818cf8"], images: shots("nova-pay", 1) },
-  { id: "pharaoh-tech", category: "logos", aspect: "tall", palette: ["#422006", "#facc15"], images: shots("pharaoh-tech", 3) },
+  // Client work from the agency's Facebook page.
+  { id: "arab-clinic-social", category: "designs", aspect: "square", palette: ["#0c4a6e", "#38bdf8"], images: shots("arab-clinic-social", 5) },
+  { id: "steak-burger", category: "designs", aspect: "square", palette: ["#1e1b4b", "#ea580c"], featured: true, images: shots("steak-burger", 5) },
+  { id: "pedia-clinic", category: "designs", aspect: "square", palette: ["#1e3a8a", "#fbbf24"], featured: true, images: shots("pedia-clinic", 5) },
+  { id: "akmegypt", category: "designs", aspect: "square", palette: ["#1c1410", "#f59e0b"], images: shots("akmegypt", 5) },
+  { id: "prolab", category: "designs", aspect: "square", palette: ["#7c2d12", "#f97316"], images: shots("prolab", 5) },
+  { id: "turkey-travel", category: "designs", aspect: "square", palette: ["#064e3b", "#d4a24c"], images: shots("turkey-travel", 4) },
+  { id: "dr-ahmed-ayad", category: "designs", aspect: "square", palette: ["#0b1f3f", "#fde047"], images: shots("dr-ahmed-ayad", 5) },
+  { id: "shawaya", category: "designs", aspect: "tall", palette: ["#1c1917", "#f97316"], images: shots("shawaya", 3) },
+  { id: "logo-pedia-clinic", category: "logos", aspect: "square", palette: ["#1e3a8a", "#fbbf24"], images: ["/work/logos/pedia-clinic.jpg"] },
+  { id: "logo-vascular-care", category: "logos", aspect: "square", palette: ["#1e3a8a", "#dc2626"], images: ["/work/logos/vascular-care.jpg"] },
+  { id: "logo-ala-elsare3", category: "logos", aspect: "square", palette: ["#2a0505", "#c81e1e"], featured: true, images: ["/work/logos/ala-elsare3.jpg"] },
+  { id: "logo-mastering-studio", category: "logos", aspect: "square", palette: ["#450a0a", "#b91c1c"], images: ["/work/logos/mastering-studio.jpg"] },
+  { id: "logo-shawaya", category: "logos", aspect: "square", palette: ["#1c1917", "#f97316"], images: ["/work/logos/shawaya.jpg"] },
+  { id: "logo-pizza-bebo", category: "logos", aspect: "square", palette: ["#450a0a", "#b91c1c"], images: ["/work/logos/pizza-bebo.jpg"] },
+  { id: "logo-la-vera", category: "logos", aspect: "square", palette: ["#7f1d1d", "#ef4444"], images: ["/work/logos/la-vera.jpg"] },
+  { id: "logo-pharmacare", category: "logos", aspect: "square", palette: ["#7f1d1d", "#16a34a"], images: ["/work/logos/pharmacare.jpg"] },
+  { id: "logo-prolab", category: "logos", aspect: "square", palette: ["#7c2d12", "#f97316"], images: ["/work/logos/prolab.jpg"] },
+  { id: "pizza-bebo-photos", category: "photography", aspect: "wide", palette: ["#1c1917", "#dc2626"], featured: true, images: shots("pizza-bebo-photos", 5) },
+  { id: "elmenshawy-photos", category: "photography", aspect: "wide", palette: ["#1c1917", "#f59e0b"], images: shots("elmenshawy-photos", 5) },
+  { id: "almohandeseen-photos", category: "photography", aspect: "wide", palette: ["#431407", "#d6a35c"], images: shots("almohandeseen-photos", 5) },
 ];

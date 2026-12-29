@@ -375,6 +375,7 @@
       "all": "All",
       "designs": "Designs",
       "logos": "Logos",
+      "photography": "Photography",
       "websites": "Websites",
       "apps": "Apps"
     },
@@ -1278,45 +1279,93 @@
           }
         }
       },
-      "nile-coffee": {
-        "title": "Nile Roasters",
-        "type": "Brand identity"
-      },
       "zayed-clinic": {
         "title": "Zayed Dental Clinic",
         "type": "Website"
-      },
-      "oud-house": {
-        "title": "Oud House",
-        "type": "Packaging design"
-      },
-      "fit-cairo": {
-        "title": "FitCairo",
-        "type": "Mobile app"
-      },
-      "sahel-resort": {
-        "title": "Sahel Bay Resort",
-        "type": "Campaign design"
-      },
-      "atlas-realty": {
-        "title": "Atlas Realty",
-        "type": "Logo"
       },
       "kemet-fashion": {
         "title": "Kemet Studio",
         "type": "E-commerce website"
       },
-      "bloom-bakery": {
-        "title": "Bloom Bakery",
-        "type": "Social media design"
+      "arab-clinic-social": {
+        "title": "Arab Clinic",
+        "type": "Social media design · Medical center"
       },
-      "nova-pay": {
-        "title": "NovaPay",
-        "type": "Fintech app"
+      "steak-burger": {
+        "title": "Steak Burger",
+        "type": "Social media design · Restaurant"
       },
-      "pharaoh-tech": {
-        "title": "Pharaoh Tech",
-        "type": "Logo & identity"
+      "pedia-clinic": {
+        "title": "Pedia Clinic",
+        "type": "Social media design · Pediatric clinic"
+      },
+      "akmegypt": {
+        "title": "AKMEGYPT",
+        "type": "Social media design · Off-road & car gear"
+      },
+      "prolab": {
+        "title": "ProLab",
+        "type": "Social media design · Medical labs"
+      },
+      "turkey-travel": {
+        "title": "Turkey Travel",
+        "type": "Social media design · Travel agency"
+      },
+      "dr-ahmed-ayad": {
+        "title": "Dr. Ahmed Hamdy Ayad",
+        "type": "Social media design · Pediatric clinics"
+      },
+      "shawaya": {
+        "title": "Shawaya",
+        "type": "Social media design · Restaurant"
+      },
+      "logo-pedia-clinic": {
+        "title": "Pedia Clinic",
+        "type": "Logo design"
+      },
+      "logo-vascular-care": {
+        "title": "Vascular Care Clinic",
+        "type": "Logo design"
+      },
+      "logo-ala-elsare3": {
+        "title": "3ala El Sare3",
+        "type": "Logo design"
+      },
+      "logo-mastering-studio": {
+        "title": "Mastering Studio",
+        "type": "Logo design"
+      },
+      "logo-shawaya": {
+        "title": "Shawaya",
+        "type": "Logo design"
+      },
+      "logo-pizza-bebo": {
+        "title": "Pizza Bebo",
+        "type": "Logo design"
+      },
+      "logo-la-vera": {
+        "title": "Pizza La Vera",
+        "type": "Logo design"
+      },
+      "logo-pharmacare": {
+        "title": "Pharmacare Pharmacies",
+        "type": "Logo design"
+      },
+      "logo-prolab": {
+        "title": "ProLab",
+        "type": "Logo design"
+      },
+      "pizza-bebo-photos": {
+        "title": "Pizza Bebo",
+        "type": "Product photography · Restaurant"
+      },
+      "elmenshawy-photos": {
+        "title": "El Menshawy Seafood",
+        "type": "Product photography · Seafood restaurant"
+      },
+      "almohandeseen-photos": {
+        "title": "Al Mohandseen Sweets",
+        "type": "Product photography · Confectionery"
       }
     },
     "gallery": {
