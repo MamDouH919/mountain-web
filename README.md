@@ -7,7 +7,7 @@ Next.js 16 App Router · Tailwind CSS v4 · shadcn/ui · Framer Motion · React 
 
 ```bash
 npm install
-cp .env.example .env.local   # optional, for contact form email
+cp .env.example .env.local   # optional, sets the public site address
 npm run dev
 ```
 
@@ -23,7 +23,7 @@ npm run dev
 | Portfolio projects | `src/content/work.ts` |
 | Colours, fonts, dark theme | `src/app/globals.css` (`--brand` is the accent) |
 | 3D hero object | `src/components/three/hero-scene.tsx` |
-| Contact form handler | `src/app/[locale]/contact/actions.ts` |
+| Contact form handler | `src/lib/contact.ts` |
 
 ## Before launch
 
@@ -32,5 +32,5 @@ npm run dev
 - Replace the **placeholder** images in `public/work/<project-id>/`. Each project lists its images in
   `images` (cover first): one image gives a single card; two or more give a stacked card with hover
   scrubbing and a swipeable lightbox. Any size or format (jpg, png, webp, avif) works.
-- Set `RESEND_API_KEY` and a verified `CONTACT_FROM` sender so contact form leads are emailed.
+- Contact form leads are emailed through EmailJS (same account as mamdouh-portfolio). The IDs live in `src/lib/contact.ts`; no environment variables needed.
 # mountain-web
