@@ -8,6 +8,7 @@ import { getTranslations } from "next-intl/server";
 import { Footer } from "@/components/layout/footer";
 import { Navbar } from "@/components/layout/navbar";
 import { getDirection, routing } from "@/i18n/routing";
+import { siteUrl } from "@/lib/metadata";
 import "../globals.css";
 
 const geist = Geist({
@@ -34,17 +35,15 @@ export function generateStaticParams() {
 }
 
 export async function generateMetadata(): Promise<Metadata> {
-  const locale = await rootLocale();
   const t = await getTranslations("Meta");
   const brand = await getTranslations("Brand");
 
+  // Canonical links and share cards are per page: see pageMetadata.
   return {
+    metadataBase: siteUrl,
     title: t("title"),
     description: t("description"),
     applicationName: brand("name"),
-    alternates: {
-      languages: Object.fromEntries(routing.locales.map((l) => [l, `/${l}`])),
-    },
     icons: {
       icon: [
         { url: "/icon0.svg", type: "image/svg+xml" },
@@ -54,20 +53,6 @@ export async function generateMetadata(): Promise<Metadata> {
     },
     manifest: "/manifest.json",
     appleWebApp: { title: brand("name") },
-    openGraph: {
-      type: "website",
-      siteName: brand("name"),
-      title: t("title"),
-      description: t("description"),
-      locale: locale === "ar" ? "ar_EG" : "en_US",
-      images: [{ url: "/web-app-manifest-512x512.png", width: 512, height: 512, alt: brand("name") }],
-    },
-    twitter: {
-      card: "summary",
-      title: t("title"),
-      description: t("description"),
-      images: ["/web-app-manifest-512x512.png"],
-    },
   };
 }
 

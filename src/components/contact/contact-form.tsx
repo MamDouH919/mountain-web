@@ -6,7 +6,7 @@ import { ArrowUpRight, CheckCircle2, Loader2 } from "lucide-react";
 import { useSearchParams } from "next/navigation";
 import { useTranslations } from "next-intl";
 
-import { sendContact, type ContactField, type ContactState } from "@/app/[locale]/contact/actions";
+import { sendContact, type ContactField, type ContactState } from "@/lib/contact";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
@@ -65,7 +65,7 @@ export function ContactForm() {
       action={action}
       noValidate
       // Remount after a failed submit so the uncontrolled fields pick up the
-      // values the server echoed back.
+      // values the action echoed back.
       key={JSON.stringify(values ?? {})}
       className="space-y-6 rounded-[2rem] border border-white/10 bg-zinc-950/70 p-6 backdrop-blur sm:p-10"
     >

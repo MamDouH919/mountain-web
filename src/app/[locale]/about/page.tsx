@@ -7,10 +7,11 @@ import { CtaSection } from "@/components/home/cta-section";
 import { Reveal, RevealGroup, RevealItem } from "@/components/motion/reveal";
 import { Eyebrow, PageHeader, SectionHeading } from "@/components/shared/section-heading";
 import { site } from "@/content/site";
+import { pageMetadata } from "@/lib/metadata";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("Meta");
-  return { title: `${t("about")} · ${t("title")}`, description: t("aboutDescription") };
+  return pageMetadata({ path: "/about", title: `${t("about")} · ${t("title")}`, description: t("aboutDescription") });
 }
 
 const values = ["v1", "v2", "v3"] as const;

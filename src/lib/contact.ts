@@ -1,7 +1,4 @@
-"use server";
-
 import { serviceIds } from "@/content/services";
-import { site } from "@/content/site";
 
 export type ContactField = "name" | "email" | "service" | "message";
 
@@ -9,6 +6,15 @@ export type ContactState =
   | { status: "idle" }
   | { status: "success" }
   | { status: "error"; fieldErrors?: Partial<Record<ContactField, true>>; values?: Record<string, string> };
+
+// Same EmailJS account and template as mamdouh-portfolio. These identifiers are
+// public by design: EmailJS is called from the browser and, by default, rejects
+// requests from servers, so this must not become a server action.
+const EMAILJS = {
+  service_id: "service_a2qhbkf",
+  template_id: "template_6yil7fe",
+  user_id: "3MRu-SjkSc1Mx-NWK",
+};
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const allowedServices = new Set<string>([...serviceIds, "other"]);
@@ -32,34 +38,23 @@ export async function sendContact(_prev: ContactState, formData: FormData): Prom
 
   if (Object.keys(fieldErrors).length > 0) return { status: "error", fieldErrors, values };
 
-  const subject = `New lead: ${values.name} (${values.service})`;
-  const text = `Name: ${values.name}\nEmail: ${values.email}\nService: ${values.service}\n\n${values.message}`;
-
-  const apiKey = process.env.RESEND_API_KEY;
-  if (!apiKey) {
-    // No mail provider configured: log the lead locally so development works,
-    // but fail loudly in production rather than silently dropping leads.
-    if (process.env.NODE_ENV !== "production") {
-      console.info("[contact] RESEND_API_KEY not set, lead not emailed:\n" + text);
-      return { status: "success" };
-    }
-    console.error("[contact] RESEND_API_KEY is not configured");
-    return { status: "error", values };
-  }
-
   try {
-    const res = await fetch("https://api.resend.com/emails", {
+    const res = await fetch("https://api.emailjs.com/api/v1.0/email/send", {
       method: "POST",
-      headers: { Authorization: `Bearer ${apiKey}`, "Content-Type": "application/json" },
+      headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
-        from: process.env.CONTACT_FROM ?? "Mountain Website <onboarding@resend.dev>",
-        to: [process.env.CONTACT_TO ?? site.email],
-        reply_to: values.email,
-        subject,
-        text,
+        ...EMAILJS,
+        template_params: {
+          name: values.name,
+          email: values.email,
+          phone: "",
+          // The shared template has no service field, so tag the message. The tag
+          // also tells these leads apart from the portfolio's.
+          message: `[Mountain · ${values.service}] ${values.message}`,
+        },
       }),
     });
-    if (!res.ok) throw new Error(`Resend responded ${res.status}: ${await res.text()}`);
+    if (!res.ok) throw new Error(`EmailJS responded ${res.status}: ${await res.text()}`);
     return { status: "success" };
   } catch (err) {
     console.error("[contact] failed to send", err);

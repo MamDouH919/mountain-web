@@ -13,6 +13,7 @@ import { StoreBadges } from "@/components/work/store-badges";
 import { Audiences, Journey } from "@/components/work/study-sections";
 import { projects, type CaseStudy } from "@/content/work";
 import { Link } from "@/i18n/navigation";
+import { pageMetadata } from "@/lib/metadata";
 import { cn } from "@/lib/utils";
 
 const studies = projects.filter((p) => p.caseStudy);
@@ -38,11 +39,14 @@ export async function generateMetadata({ params }: PageProps<"/[locale]/work/[id
 
   const t = await getTranslations("Meta");
   const w = await getTranslations(`Work.projects.${id}`);
-  return {
+  const [hero] = found.study.screens;
+  return pageMetadata({
+    path: `/work/${id}`,
     title: `${w("title")} · ${t("title")}`,
     description: w("study.summary"),
-    openGraph: { images: [found.study.screens[0] ? screenOf(found.study, found.study.screens[0]).src : found.study.phones[0]] },
-  };
+    // Apps only have phone shots, too tall for a share card.
+    image: hero && screenOf(found.study, hero).src,
+  });
 }
 
 // Every case study is prerendered from generateStaticParams, so links to them

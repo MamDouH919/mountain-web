@@ -5,10 +5,11 @@ import { CtaSection } from "@/components/home/cta-section";
 import { ServiceCard } from "@/components/services/service-card";
 import { PageHeader } from "@/components/shared/section-heading";
 import { serviceIds } from "@/content/services";
+import { pageMetadata } from "@/lib/metadata";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("Meta");
-  return { title: `${t("services")} · ${t("title")}`, description: t("servicesDescription") };
+  return pageMetadata({ path: "/services", title: `${t("services")} · ${t("title")}`, description: t("servicesDescription") });
 }
 
 export default async function ServicesPage() {

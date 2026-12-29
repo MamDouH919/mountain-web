@@ -7,10 +7,11 @@ import { ContactForm } from "@/components/contact/contact-form";
 import { Reveal, RevealGroup, RevealItem } from "@/components/motion/reveal";
 import { PageHeader } from "@/components/shared/section-heading";
 import { site } from "@/content/site";
+import { pageMetadata } from "@/lib/metadata";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("Meta");
-  return { title: `${t("contact")} · ${t("title")}`, description: t("contactDescription") };
+  return pageMetadata({ path: "/contact", title: `${t("contact")} · ${t("title")}`, description: t("contactDescription") });
 }
 
 export default async function ContactPage() {

@@ -8,6 +8,7 @@ import { Reveal, RevealGroup, RevealItem } from "@/components/motion/reveal";
 import { Eyebrow } from "@/components/shared/section-heading";
 import { serviceIcons, serviceIds, type ServiceId } from "@/content/services";
 import { Link } from "@/i18n/navigation";
+import { pageMetadata } from "@/lib/metadata";
 
 const deliverableKeys = ["d1", "d2", "d3", "d4", "d5", "d6"] as const;
 const stepKeys = ["s1", "s2", "s3", "s4"] as const;
@@ -27,7 +28,7 @@ export async function generateMetadata({ params }: PageProps<"/[locale]/services
 
   const t = await getTranslations("Meta");
   const s = await getTranslations(`Services.items.${id}`);
-  return { title: `${s("title")} · ${t("title")}`, description: s("description") };
+  return pageMetadata({ path: `/services/${id}`, title: `${s("title")} · ${t("title")}`, description: s("description") });
 }
 
 // Every service is prerendered from generateStaticParams; unknown ids block so
