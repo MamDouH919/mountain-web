@@ -3,10 +3,10 @@
 import { useState } from "react";
 import { AnimatePresence, motion, useMotionValueEvent, useScroll } from "framer-motion";
 import { Menu, X } from "lucide-react";
-import Image from "next/image";
 import { useTranslations } from "next-intl";
 
 import { LanguageSwitcher } from "@/components/layout/language-switcher";
+import { MountainMark } from "@/components/shared/mountain-mark";
 import { Link, usePathname } from "@/i18n/navigation";
 import { cn } from "@/lib/utils";
 
@@ -53,7 +53,7 @@ export function Navbar() {
           href="/"
           className="flex items-center gap-2 text-sm font-semibold tracking-tight text-white"
         >
-          <Image src="/logo.webp" alt="" width={32} height={32} priority className="size-8 rounded-full" />
+          <MountainMark className="h-6 w-auto" />
           {brand("name")}
         </Link>
 

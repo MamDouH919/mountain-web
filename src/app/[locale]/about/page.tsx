@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { MapPin } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 
+import { Ascent } from "@/components/home/ascent";
 import { CtaSection } from "@/components/home/cta-section";
 import { Reveal, RevealGroup, RevealItem } from "@/components/motion/reveal";
 import { Eyebrow, PageHeader, SectionHeading } from "@/components/shared/section-heading";
@@ -13,7 +14,6 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 const values = ["v1", "v2", "v3"] as const;
-const steps = ["s1", "s2", "s3", "s4"] as const;
 
 export default async function AboutPage() {
   const t = await getTranslations("About");
@@ -57,24 +57,7 @@ export default async function AboutPage() {
         </div>
       </section>
 
-      {/* Approach */}
-      <section className="px-6 py-20 sm:px-8 sm:py-28">
-        <div className="mx-auto max-w-6xl">
-          <SectionHeading eyebrow={t("approachTitle")} title={t("approachTitle")} />
-          <RevealGroup className="relative mt-16 grid gap-10 md:grid-cols-4 md:gap-6">
-            <div aria-hidden className="absolute inset-x-0 top-5 hidden h-px bg-gradient-to-r from-brand/60 via-white/15 to-transparent md:block rtl:bg-gradient-to-l" />
-            {steps.map((s, i) => (
-              <RevealItem key={s} className="relative">
-                <span className="relative flex size-10 items-center justify-center rounded-full border border-white/15 bg-black text-sm font-medium text-white tabular-nums">
-                  {i + 1}
-                </span>
-                <h3 className="mt-6 text-xl font-semibold text-white">{t(`approach.${s}.title`)}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-white/55">{t(`approach.${s}.body`)}</p>
-              </RevealItem>
-            ))}
-          </RevealGroup>
-        </div>
-      </section>
+      <Ascent className="px-6 py-20 sm:px-8 sm:py-28" />
 
       {/* Location */}
       <section className="px-6 py-20 sm:px-8 sm:py-28">

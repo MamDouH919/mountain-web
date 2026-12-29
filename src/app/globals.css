@@ -54,6 +54,8 @@
 :root {
   /* Dark mode only. There is no light palette and no theme toggle. */
   color-scheme: dark;
+  /* Every rounded-* step above derives from this. */
+  --radius: 0.75rem;
   --font-display: var(--font-geist);
   --brand: oklch(0.7 0.2 40);
   --brand-foreground: oklch(0.12 0 0);
@@ -104,7 +106,14 @@
   }
   html {
     @apply font-sans;
-    scroll-behavior: smooth;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-4 outline-brand;
   }
   ::selection {
     @apply bg-brand text-brand-foreground;

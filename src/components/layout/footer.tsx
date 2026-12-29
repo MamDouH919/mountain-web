@@ -1,6 +1,6 @@
-import Image from "next/image";
 import { getTranslations } from "next-intl/server";
 
+import { MountainMark } from "@/components/shared/mountain-mark";
 import { serviceIds } from "@/content/services";
 import { site } from "@/content/site";
 import { Link } from "@/i18n/navigation";
@@ -16,18 +16,18 @@ export async function Footer() {
   const c = await getTranslations("Contact.info");
 
   return (
-    <footer className="border-t border-white/[0.06] px-6 pt-20 pb-10 sm:px-8">
+    <footer className="overflow-hidden border-t border-white/[0.06] px-6 pt-20 sm:px-8">
       <div className="mx-auto grid max-w-6xl gap-12 md:grid-cols-[1.5fr_1fr_1fr_1.2fr]">
         <div>
           <Link href="/" className="flex items-center gap-2 text-lg font-semibold text-white">
-            <Image src="/logo.webp" alt="" width={40} height={40} className="size-10 rounded-full" />
+            <MountainMark className="h-8 w-auto" />
             {brand("name")}
           </Link>
-          <p className="mt-4 max-w-xs text-sm leading-relaxed text-white/45">{t("tagline")}</p>
+          <p className="mt-4 max-w-xs text-sm leading-relaxed text-white/60">{t("tagline")}</p>
         </div>
 
         <nav aria-label={t("pages")}>
-          <h2 className="text-xs font-medium tracking-[0.2em] text-white/35 uppercase rtl:tracking-normal">{t("pages")}</h2>
+          <h2 className="text-xs font-medium tracking-[0.2em] text-white/50 uppercase rtl:tracking-normal">{t("pages")}</h2>
           <ul className="mt-5 space-y-3 text-sm">
             {pages.map((p) => (
               <li key={p}>
@@ -40,7 +40,7 @@ export async function Footer() {
         </nav>
 
         <div>
-          <h2 className="text-xs font-medium tracking-[0.2em] text-white/35 uppercase rtl:tracking-normal">{t("services")}</h2>
+          <h2 className="text-xs font-medium tracking-[0.2em] text-white/50 uppercase rtl:tracking-normal">{t("services")}</h2>
           <ul className="mt-5 space-y-3 text-sm">
             {serviceIds.map((id) => (
               <li key={id}>
@@ -53,7 +53,7 @@ export async function Footer() {
         </div>
 
         <div>
-          <h2 className="text-xs font-medium tracking-[0.2em] text-white/35 uppercase rtl:tracking-normal">{t("contact")}</h2>
+          <h2 className="text-xs font-medium tracking-[0.2em] text-white/50 uppercase rtl:tracking-normal">{t("contact")}</h2>
           <ul className="mt-5 space-y-3 text-sm text-white/60">
             {site.phones.map((p) => (
               <li key={p.href}>
@@ -72,12 +72,20 @@ export async function Footer() {
         </div>
       </div>
 
-      <div className="mx-auto mt-16 flex max-w-6xl flex-col justify-between gap-3 border-t border-white/[0.06] pt-8 text-xs text-white/35 sm:flex-row">
+      <div className="mx-auto mt-16 flex max-w-6xl flex-col justify-between gap-3 border-t border-white/[0.06] pt-8 text-xs text-white/50 sm:flex-row">
         <p>
           © <CopyrightYear /> {brand("name")}. {t("rights")}
         </p>
         <p>{t("madeIn")}</p>
       </div>
+
+      {/* The name as a skyline, cropped by the bottom of the page. */}
+      <p
+        aria-hidden
+        className="mx-auto mt-12 -mb-[0.2em] max-w-6xl bg-gradient-to-b from-white/25 to-white/[0.03] bg-clip-text text-center text-[min(21vw,17.5rem)] leading-[0.95] font-semibold tracking-[-0.06em] whitespace-nowrap text-transparent select-none rtl:leading-[1.5] rtl:tracking-normal"
+      >
+        {brand("name")}
+      </p>
     </footer>
   );
 }

@@ -46,6 +46,9 @@
   "Clients": {
     "title": "Trusted by ambitious brands around the world"
   },
+  "Manifesto": {
+    "text": "Most brands stop halfway up. They look fine, sound like everyone else and wonder why nobody looks twice. We take yours to the top: one sharp idea, built with care and put in front of the right people."
+  },
   "HomeServices": {
     "eyebrow": "What we do",
     "title": "Everything your brand needs to grow, under one roof.",
@@ -1427,6 +1430,7 @@
       }
     },
     "approachTitle": "How we work",
+    "approachHeading": "Four steps from base camp to summit.",
     "approach": {
       "s1": {
         "title": "Discover",

@@ -29,33 +29,35 @@ export function FeaturedWork() {
   };
 
   return (
-    <section className="overflow-hidden py-28 sm:py-36">
-      <div className="mx-auto flex max-w-6xl flex-col justify-between gap-8 px-6 sm:px-8 md:flex-row md:items-end">
-        <SectionHeading eyebrow={t("eyebrow")} title={t("title")} />
-        <Reveal className="flex items-center gap-2">
-          <button
-            type="button"
-            onClick={() => scroll(-1)}
-            aria-label={t("prev")}
-            className="flex size-12 items-center justify-center rounded-full border border-white/15 text-white/80 transition-colors hover:border-white/40 hover:text-white"
-          >
-            <ArrowLeft className="size-4 rtl:-scale-x-100" />
-          </button>
-          <button
-            type="button"
-            onClick={() => scroll(1)}
-            aria-label={t("next")}
-            className="flex size-12 items-center justify-center rounded-full border border-white/15 text-white/80 transition-colors hover:border-white/40 hover:text-white"
-          >
-            <ArrowRight className="size-4 rtl:-scale-x-100" />
-          </button>
-        </Reveal>
+    <section className="overflow-hidden py-20 sm:py-28">
+      <div className="px-6 sm:px-8">
+        <div className="mx-auto flex max-w-6xl flex-col justify-between gap-8 md:flex-row md:items-end">
+          <SectionHeading eyebrow={t("eyebrow")} title={t("title")} />
+          <Reveal className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={() => scroll(-1)}
+              aria-label={t("prev")}
+              className="flex size-12 items-center justify-center rounded-full border border-white/15 text-white/80 transition-colors hover:border-white/40 hover:text-white"
+            >
+              <ArrowLeft className="size-4 rtl:-scale-x-100" />
+            </button>
+            <button
+              type="button"
+              onClick={() => scroll(1)}
+              aria-label={t("next")}
+              className="flex size-12 items-center justify-center rounded-full border border-white/15 text-white/80 transition-colors hover:border-white/40 hover:text-white"
+            >
+              <ArrowRight className="size-4 rtl:-scale-x-100" />
+            </button>
+          </Reveal>
+        </div>
       </div>
 
       <Reveal delay={0.1}>
         <div
           ref={track}
-          className="mt-14 flex items-end snap-x snap-mandatory gap-4 overflow-x-auto scroll-smooth px-6 pb-4 [scrollbar-width:none] sm:px-8 lg:px-[max(2rem,calc((100vw-72rem)/2+2rem))] [&::-webkit-scrollbar]:hidden"
+          className="mt-14 flex items-end snap-x snap-mandatory gap-4 overflow-x-auto scroll-smooth px-(--gutter) scroll-px-(--gutter) pb-4 [--gutter:1.5rem] [scrollbar-width:none] sm:[--gutter:max(2rem,calc((100vw-72rem)/2))] [&::-webkit-scrollbar]:hidden"
         >
           {featured.map((project) => (
             // Cards open their own lightbox, so they aren't wrapped in a link.
@@ -75,14 +77,16 @@ export function FeaturedWork() {
         </div>
       </Reveal>
 
-      <div className="mx-auto mt-10 max-w-6xl px-6 sm:px-8">
-        <Link
-          href="/work"
-          className="group inline-flex items-center gap-2 text-sm font-medium text-white/70 transition-colors hover:text-white"
-        >
-          {t("cta")}
-          <ArrowUpRight className="size-4 rtl:-scale-x-100" />
-        </Link>
+      <div className="mt-10 px-6 sm:px-8">
+        <div className="mx-auto max-w-6xl">
+          <Link
+            href="/work"
+            className="group inline-flex items-center gap-2 text-sm font-medium text-white/70 transition-colors hover:text-white"
+          >
+            {t("cta")}
+            <ArrowUpRight className="size-4 rtl:-scale-x-100" />
+          </Link>
+        </div>
       </div>
     </section>
   );
